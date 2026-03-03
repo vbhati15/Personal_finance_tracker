@@ -23,26 +23,62 @@ Track income, expenses, categories, and monthly totals with an easy dashboard.
 
 ---
 ## ⚙️ Run Locally
-1) Install dependencies  
+Quick start (run both servers):
 ```
-cd Expense-Tracker_Mern  
+# 1. Install dependencies
+cd backend
+npm install
+
+cd ../frontend
+npm install
+```
+
+`# 2. Start both servers (open two terminals)`
+```
+# Terminal 1: start backend
+cd backend
+npm run dev
+
+# Terminal 2: start frontend
 cd frontend
+npm start
+```
+
+Or from the project root (optional) you can run both servers concurrently using the provided npm script:
+```
+cd Expense-Tracker-Mern-main
+npm install # to install the root dev dependency 'concurrently'
+npm run dev
+```
+
+Note: If port 3000 is already taken you will need to close the process or run the frontend on another port.
+
+1) Install dependencies
+```
+cd backend
 npm install
-cd..
-cd client
+
+cd ../frontend
 npm install
 ```
-2) Configure environment variables in your new .env file. To acquire your MONGO_URI, create a cluster for free over at https://www.mongodb.com/.
+2) Configure environment variables
+- Backend: copy `backend/.env.example` to `backend/.env` and set `MONGO_URI` (use your Atlas URI or a local MongoDB connection)
+- Frontend (optional): copy `frontend/.env.example` to `frontend/.env` and set `REACT_APP_API_URL` to `http://localhost:4000` to use a local backend
 ```
-MONGO_URI=<YOUR_MONGO_URI> 
+# Example backend .env
+MONGO_URI=<YOUR_MONGO_URI>
+PORT_NO=4000
+
+# Example frontend .env (optional)
+REACT_APP_API_URL=http://localhost:4000
 ```
-3) Run the server
+3) Start the backend (you can use auto-reload for development)
 ```
-npm run server
+cd backend
+npm run dev   # use `npm start` for production
 ```
-4) Start a new terminal and run react's development server
+4) Start the frontend (in another terminal)
 ```
-cd social-media-app
 cd frontend
 npm start
 ```

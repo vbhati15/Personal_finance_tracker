@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
+dotenv.config();
 const connectDb = require('../backend/db/db');
 const userRouter = require('./router/userRouter')
 const expenseRouter = require('./router/expenseRouter')
@@ -12,7 +13,7 @@ app.use('/auth',userRouter)
 app.use('/expenses',expenseRouter)
 connectDb();
 
-const port = 4000 || process.env.PORT_NO ;
+const port = process.env.PORT_NO || 4000;
 app.listen(port , ()=>{
         console.log(`Server on :- ${port}`);
 })
